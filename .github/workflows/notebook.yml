@@ -1,0 +1,30 @@
+name: Run Jupyter Notebook
+
+on:
+  workflow_dispatch:   # Manual run
+  schedule:
+    - cron: '0 10 * * *'   # Optional
+
+jobs:
+  execute-notebook:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas numpy scikit-learn jupyter nbconvert ipykernel
+
+      - name: Execute Notebook
+        run: |
+          jupyter nbconvert \
+            --to notebook \
+            --execute assignment_1_week2.ipynb \
+            --output assignment_1_week2.ipynb
