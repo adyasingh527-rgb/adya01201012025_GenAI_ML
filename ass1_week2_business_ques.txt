@@ -1,0 +1,14 @@
+QUES 1) Which factors appear to influence subscription renewal the most?
+ANS 1) User engagement drives retention. Watch time ("WatchHours PerWeek") is the strongest indicator of value realization; highly active users rarely churn. Secondary factors include the number of devices used (indicating platform stickiness across a household) and the type of subscription (indicating baseline financial commitment).
+
+QUES 2) Why is subscription renewal a classification problem?
+ANS 2) It represents a binary outcome. A user either renews (Yes/1) or cancels (No/0). The model's objective is to sort users into predefined, discrete categories, which is the exact definition of a classification task.
+
+QUES 3) Why is monthly spending a regression problem?
+ANS 3) Spending is a continuous numerical variable. The objective is to forecast a specific monetary amount along an infinite scale (e.g., $14.50, $22.99), rather than assigning a label.
+
+QUES 4) Which algorithm performed better for renewal prediction?
+ANS 4) Decision Trees fundamentally outperform K-Nearest Neighbors (KNN) on this type of data. Tabular datasets with mixed feature types (categorical features like "Gender" alongside numerical ones like "Age") strongly favor tree-based models. KNN relies on physical distance calculations, which get skewed by unscaled numerical data and struggle with categorical variables.
+
+QUES 5) How could the platform use these predictions to improve customer retention?
+ANS 5) By shifting from reactive customer service to proactive churn prevention. The model identifies users mathematically likely to cancel before their billing cycle ends. The marketing team can then target this specific segment with automated interventions—such as customized discount codes, personalized content recommendations, or downgraded tier offers—to save the subscription without wasting promotional budget on users who were already going to stay.
